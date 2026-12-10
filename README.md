@@ -1,4 +1,4 @@
-# Restos-cpp
+# Retos-cpp
 Retos simples de proyectos C++ de consola
 ## Agenda de contactos
 Objetivo: Aplicar clases, vectores, control de flujo, búsqueda y validación.
