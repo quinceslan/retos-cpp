@@ -60,6 +60,9 @@ int Inventory::menu() {
     case 3:
       showItems();
       break;
+    case 4:
+      showValue();
+      break;
     default:
       message("Option incorrecta");
     }
@@ -91,8 +94,8 @@ void Inventory::deleteItem() {
   }
 }
 
-void Inventory::showItems() {
-  std::cout << "Mostrar todos los productos registraddos\n";
+void Inventory::showItems() const {
+  std::cout << "Mostrar todos los productos registrados\n";
   if (items.empty()) {
     message("No hay productos registrados");
     return;
@@ -101,4 +104,21 @@ void Inventory::showItems() {
     std::cout << pair.first << " - " << pair.second.name() << '\n';
   }
   message("Se han mostraado todos los productos");
+}
+
+void Inventory::showValue() const {
+  if (items.empty()) {
+    message("No hay productos registrados");
+    return;
+  }
+  double total = 0.0;
+  for (auto pair : items) {
+    auto &item = pair.second;
+    double subtotal = item.price() * item.stock();
+    std::cout << item.name() << " - " << item.price();
+    std::cout << " - " << item.stock() << " - " << subtotal << '\n';
+    total += subtotal;
+  }
+  std::cout << "Valor total: " << total << '\n';
+  message("");
 }

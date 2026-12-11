@@ -13,6 +13,6 @@ private:
 
   void addItem();
   void deleteItem();
-  void showItems();
-  void showValue();
+  void showItems() const;
+  void showValue() const;
 };
