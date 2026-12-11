@@ -46,6 +46,7 @@ int Inventory::menu() {
   menu += "0. Salir\n";
   menu += " opcion: ";
   do {
+    std::cout << " --- ... ---\n";
     option = read_int(menu);
     switch (option) {
     case 0:
@@ -66,6 +67,7 @@ int Inventory::menu() {
     default:
       message("Option incorrecta");
     }
+    std::cout << " --- ... ---\n";
   } while (option != 0);
   return option;
 }
